@@ -5,103 +5,103 @@
 <title>Endless Love ❤️</title>
 
 <style>
-body {
-  margin: 0;
-  overflow: hidden;
-  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-  font-family: 'Comic Sans MS', cursive;
-  text-align: center;
-}
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        overflow: hidden;
+        transition: background 0.6s ease;
+    }
 
-/* Question */
-#question {
-  position: relative;
-  top: 120px;
-  font-size: 32px;
-  color: #b30000;
-  z-index: 2;
-}
+    h1 {
+        margin-top: 30px;
+        color: black;
+        font-size: 28px;
+    }
 
-#hint {
-  margin-top: 20px;
-  font-size: 20px;
-}
+    #container {
+        width: 100vw;
+        height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 
-/* Balloon */
-#balloon {
-  position: absolute;
-  bottom: 100px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 80px;
-  cursor: pointer;
-  transition: transform 0.6s ease;
-  z-index: 3;
-}
+    /* Heart Shape */
+    .heart {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        background: red;
+        transform: rotate(-45deg);
+        cursor: pointer;
+        transition: transform 0.5s ease, width 0.5s ease, height 0.5s ease;
+    }
 
-/* Final Screen */
-#final {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: red;
-  color: white;
-  font-size: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        background: red;
+        border-radius: 50%;
+    }
 
-/* Floating hearts */
-.heart {
-  position: absolute;
-  bottom: -20px;
-  font-size: 24px;
-  animation: floatUp linear infinite;
-}
+    .heart::before {
+        top: -60px;
+        left: 0;
+    }
 
-@keyframes floatUp {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(-100vh); opacity: 0; }
-}
+    .heart::after {
+        left: 60px;
+        top: 0;
+    }
+
+    #final-text {
+        position: fixed;
+        bottom: 30px;
+        width: 100%;
+        font-size: 26px;
+        color: white;
+        display: none;
+    }
 </style>
 </head>
 
 <body>
 
-<div id="question">
-  Did you know how much I love you? ❤️
-  <div id="hint">To know… click the balloon 🎈</div>
+<h1>Did you know how much I love you? ❤️</h1>
+
+<div id="container">
+    <div class="heart" onclick="growHeart()"></div>
 </div>
 
-<div id="balloon" onclick="growBalloon()">❤️</div>
-
-<div id="final">There is no limit to loving you ❤️</div>
+<div id="final-text">There are no limits to loving you ❤️</div>
 
 <script>
-let size = 1;
+    let size = 120;
+    let clicks = 0;
 
-function growBalloon() {
-  size += 0.5;
-  document.getElementById("balloon").style.transform =
-    `translateX(-50%) scale(${size})`;
+    function growHeart() {
+        clicks++;
+        size += 80;
 
-  if (size > 6) {
-    document.getElementById("final").style.display = "flex";
-  }
-}
+        const heart = document.querySelector('.heart');
+        heart.style.width = size + "px";
+        heart.style.height = size + "px";
 
-// create floating hearts
-setInterval(() => {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = "❤️";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
-  document.body.appendChild(heart);
+        heart.style.transform = `rotate(-45deg) scale(${1 + clicks * 0.1})`;
 
-  setTimeout(() => heart.remove(), 8000);
-}, 300);
+        // When heart fills screen
+        if (size > 600) {
+            document.body.style.background = "red";
+            heart.style.display = "none";
+            document.getElementById("final-text").style.display = "block";
+        }
+    }
 </script>
 
 </body>
